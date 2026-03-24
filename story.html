@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanoi Night Story</title>
+  <style>
+    /* =========================================================
+       RESET
+    ========================================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #080808;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================================================
+       STORY WRAP
+    ========================================================= */
+    .story-frame {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(201,169,106,0.16) 0%, rgba(201,169,106,0.03) 24%, rgba(0,0,0,0) 42%),
+        linear-gradient(180deg, #080808 0%, #120d0b 55%, #070707 100%);
+    }
+
+    /* =========================================================
+       STORY SECTION
+    ========================================================= */
+    .story-frame__section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      scroll-snap-align: start;
+    }
+
+    .story-frame__inner {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .story-frame__eyebrow {
+      margin: 0 0 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: #d3ad68;
+    }
+
+    .story-frame__title {
+      margin: 0 0 22px;
+      font-size: clamp(34px, 5vw, 72px);
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #fff5e8;
+      text-shadow:
+        0 0 10px rgba(255,240,210,0.10),
+        0 0 30px rgba(201,169,106,0.10);
+    }
+
+    .story-frame__text {
+      margin: 0;
+      max-width: 680px;
+      font-size: 17px;
+      line-height: 2;
+      color: rgba(255,245,232,0.82);
+    }
+
+    /* =========================================================
+       STAGE EFFECT
+    ========================================================= */
+    .story-frame__content {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+    }
+
+    .story-frame__section.is-show .story-frame__content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       CHOICE
+    ========================================================= */
+    .story-frame__choices {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 760px;
+    }
+
+    .story-frame__choice {
+      display: block;
+      padding: 24px 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(211,173,104,0.28);
+      background: rgba(255,255,255,0.04);
+      transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .story-frame__choice:hover {
+      transform: translateY(-4px);
+      border-color: rgba(211,173,104,0.72);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 28px rgba(201,169,106,0.16);
+    }
+
+    .story-frame__choice-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f7dfae;
+    }
+
+    .story-frame__choice-text {
+      display: block;
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,245,232,0.78);
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .story-frame__section {
+        min-height: auto;
+        padding: 90px 20px;
+      }
+
+      .story-frame__content {
+        opacity: 1;
+        transform: none;
+      }
+
+      .story-frame__choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .story-frame__title {
+        font-size: 34px;
+        line-height: 1.24;
+      }
+
+      .story-frame__text {
+        font-size: 14px;
+        line-height: 1.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="story-frame">
+
+    <!-- =========================================================
+         STAGE 01
+    ========================================================= -->
+    <section class="story-frame__section is-show" id="story-stage-1">
+      <div class="story-frame__inner story-frame__content">
+        <p class="story-frame__eyebrow">HANOI NIGHT STORY</p>
+        <h2 class="story-frame__title">
+          その夜、<br>
+          ただの旅行じゃ終わらなかった。
+        </h2>
+        <p class="story-frame__text">
+          ネオンがにじむハノイの夜。<br>
+          何気ない一歩の先で、空気が変わる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 02
+    ========================================================= -->
+    <section class="story-frame__section" id="story-stage-2">
+      <div class="story-frame__inner story-frame__content">
+        <p class="story-frame__eyebrow">STEP 01</p>
+        <h2 class="story-frame__title">
+          扉の向こうは、<br>
+          非日常。
+        </h2>
+        <p class="story-frame__text">
+          街の喧騒を抜けた先にある、少し張りつめた空気。<br>
+          ここから、夜の体験が始まる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 03
+    ========================================================= -->
+    <section class="story-frame__section" id="story-stage-3">
+      <div class="story-frame__inner story-frame__content">
+        <p class="story-frame__eyebrow">STEP 02</p>
+        <h2 class="story-frame__title">
+          光、チップ、視線。<br>
+          すべてが研ぎ澄まされる。
+        </h2>
+        <p class="story-frame__text">
+          勝負の緊張感と、静かな高揚感。<br>
+          ベトナムの夜は、思っていたよりずっと濃い。
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 04
+    ========================================================= -->
+    <section class="story-frame__section" id="story-stage-4">
+      <div class="story-frame__inner story-frame__content">
+        <p class="story-frame__eyebrow">CHOOSE YOUR ROUTE</p>
+        <h2 class="story-frame__title">
+          どちらから、<br>
+          この夜を深く知りますか？
+        </h2>
+        <p class="story-frame__text">
+          カジノを起点に見るか、ベトナムを起点に見るか。<br>
+          入口は違っても、体験はつながっています。
+        </p>
+
+        <div class="story-frame__choices">
+          <a href="/beginner-guide/" target="_top" class="story-frame__choice">
+            <span class="story-frame__choice-label">CASINO GUIDE</span>
+            <span class="story-frame__choice-text">初めてのカジノ・おすすめ記事へ</span>
+          </a>
+
+          <a href="/category/vietnam/" target="_top" class="story-frame__choice">
+            <span class="story-frame__choice-label">VIETNAM GUIDE</span>
+            <span class="story-frame__choice-text">ハノイ滞在・観光・過ごし方へ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       STAGE SHOW
+    ========================================================= */
+    window.addEventListener('load', function () {
+      var sections = document.querySelectorAll('.story-frame__section');
+
+      function updateSections() {
+        var trigger = window.innerHeight * 0.72;
+
+        sections.forEach(function (section) {
+          var rect = section.getBoundingClientRect();
+
+          if (rect.top <= trigger && rect.bottom >= window.innerHeight * 0.2) {
+            section.classList.add('is-show');
+          } else {
+            section.classList.remove('is-show');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateSections, { passive: true });
+      window.addEventListener('resize', updateSections);
+
+      updateSections();
+    });
+  </script>
+
+</body>
+</html>
